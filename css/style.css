@@ -1,0 +1,288 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0f2f5;
+  color: #333;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* ========== DARK MODE ========== */
+body.dark {
+  background-color: #1a1a2e;
+  color: #eee;
+}
+
+body.dark .balance-card,
+body.dark .form-card,
+body.dark .transaction-card,
+body.dark .chart-card,
+body.dark .limit-card {
+  background: #16213e;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+body.dark .form-card input,
+body.dark .form-card select {
+  background: #0f3460;
+  color: #eee;
+  border-color: #444;
+}
+
+body.dark .item-info .item-category {
+  background: #0f3460;
+  color: #ccc;
+}
+
+body.dark #transaction-list li {
+  border-bottom: 1px solid #333;
+}
+
+body.dark .limit-card input {
+  background: #0f3460;
+  color: #eee;
+  border-color: #444;
+}
+
+/* ========== TOP BAR ========== */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.app-title {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+#theme-toggle {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #4a90e2;
+  color: white;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+#theme-toggle:hover {
+  background: #357abd;
+}
+
+.container {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 0 16px;
+}
+
+/* ========== BALANCE CARD ========== */
+.balance-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.balance-card .label {
+  font-size: 12px;
+  color: #888;
+  letter-spacing: 1px;
+}
+
+.balance-card h1 {
+  font-size: 42px;
+  color: #4a90e2;
+  margin-top: 8px;
+}
+
+/* ========== LIMIT CARD ========== */
+.limit-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.limit-card label {
+  font-size: 13px;
+  font-weight: bold;
+  color: #e67e22;
+}
+
+.limit-card input {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  width: 120px;
+}
+
+.limit-card button {
+  padding: 8px 14px;
+  background: #e67e22;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.limit-card button:hover {
+  background: #ca6f1e;
+}
+
+#limit-warning {
+  width: 100%;
+  color: #e74c3c;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* ========== FORM CARD ========== */
+.form-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.form-card h2 {
+  margin-bottom: 16px;
+}
+
+.form-card label {
+  display: block;
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 4px;
+}
+
+.form-card input,
+.form-card select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.form-card button {
+  width: 100%;
+  padding: 12px;
+  background-color: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.form-card button:hover {
+  background-color: #357abd;
+}
+
+/* ========== BOTTOM SECTION ========== */
+.bottom-section {
+  display: flex;
+  gap: 16px;
+}
+
+.transaction-card,
+.chart-card {
+  flex: 1;
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.transaction-card h2,
+.chart-card h2 {
+  margin-bottom: 16px;
+  font-size: 16px;
+}
+
+/* ========== TRANSACTION LIST ========== */
+#transaction-list {
+  list-style: none;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+#transaction-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+#transaction-list li.over-limit {
+  background-color: #fdecea;
+  border-radius: 8px;
+  padding: 10px 8px;
+}
+
+body.dark #transaction-list li.over-limit {
+  background-color: #4a1a1a;
+}
+
+.item-info .item-name {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.item-info .item-amount {
+  color: #4a90e2;
+  font-size: 13px;
+}
+
+.item-info .item-category {
+  background: #f0f2f5;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 11px;
+  color: #666;
+}
+
+.delete-btn {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.delete-btn:hover {
+  background: #c0392b;
+}
+
+/* ========== RESPONSIVE MOBILE ========== */
+@media (max-width: 600px) {
+  .bottom-section {
+    flex-direction: column;
+  }
+
+  .top-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
